@@ -46,6 +46,7 @@ string(APPEND windows_defs " /D_CRT_SECURE_NO_DEPRECATE /D_CRT_SECURE_NO_WARNING
 string(APPEND windows_defs " /D_ATL_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_WARNINGS")
 string(APPEND windows_defs " /D_CRT_INTERNAL_NONSTDC_NAMES /D_CRT_DECLARE_NONSTDC_NAMES") # due to -D__STDC__=1 required for e.g. _fopen -> fopen and other not underscored functions/defines
 string(APPEND windows_defs " /D_FORCENAMELESSUNION") # Due to -D__STDC__ to access tagVARIANT members (ffmpeg)
+string(APPEND windows_defs " /D_CRT_STDIO_ISO_WIDE_SPECIFIERS") # libc++ has this value=1
 
 # Try to ignore /WX and -werror; A lot of ports mess up the compiler detection and add wrong flags!
 set(ignore_werror "/WX-")
