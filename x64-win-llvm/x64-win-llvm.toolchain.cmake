@@ -123,7 +123,8 @@ if(DEFINED USAGI_PROBE_CONFIG)
   # Normalize whitespace
   string(REGEX REPLACE "[\r\n]+" " " USAGI_FLAGS_OPTS "${USAGI_FLAGS_OPTS}")
 
-  set(USAGI_FULL_CXX_FLAGS "${USAGI_FLAGS_OPTS} ${USAGI_FLAGS_DEFS} ${USAGI_FLAGS_INCS} ${USAGI_FLAGS_EXTRAS}")
+  # Some libraries trigger enum conversion warnings in clang-cl.
+  set(USAGI_FULL_CXX_FLAGS "${USAGI_FLAGS_OPTS} ${USAGI_FLAGS_DEFS} ${USAGI_FLAGS_INCS} ${USAGI_FLAGS_EXTRAS} -Wno-enum-enum-conversion")
 
   # --- NEW: Filter flags for C compiler ---
   # As per user request: For C compilation, we only use PreprocessorDefinitions and Includes.
