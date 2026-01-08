@@ -123,10 +123,20 @@ if(DEFINED USAGI_PROBE_CONFIG)
   # Normalize whitespace
   string(REGEX REPLACE "[\r\n]+" " " USAGI_FLAGS_OPTS "${USAGI_FLAGS_OPTS}")
 
+  # --- Compatibility ---
   # Some libraries trigger enum conversion warnings in clang-cl.
-  set(USAGI_FULL_CXX_FLAGS "${USAGI_FLAGS_OPTS} ${USAGI_FLAGS_DEFS} ${USAGI_FLAGS_INCS} ${USAGI_FLAGS_EXTRAS} -Wno-enum-enum-conversion")
+  set(USAGI_CLANG_CXX_COMPATIBILITY_FLAGS "-Wno-enum-conversion -Wno-deprecated-declarations")
 
-  # --- NEW: Filter flags for C compiler ---
+  # Force include <exception> because strict libc++ doesn't implicitly include it
+  # We check CMAKE_SOURCE_DIR because it consistently contains the port name in Vcpkg builds.
+  if(CMAKE_SOURCE_DIR MATCHES ".*/imgui-node-editor/.*")
+      usagi_message(STATUS "Usagi: Detected 'imgui-node-editor'. Forcing <exception> include.")
+      string(APPEND USAGI_CLANG_CXX_COMPATIBILITY_FLAGS " /FI\"exception\"")
+  endif()
+
+  set(USAGI_FULL_CXX_FLAGS "${USAGI_FLAGS_OPTS} ${USAGI_FLAGS_DEFS} ${USAGI_FLAGS_INCS} ${USAGI_FLAGS_EXTRAS} ${USAGI_CLANG_CXX_COMPATIBILITY_FLAGS}")
+
+  # --- Filter flags for C compiler ---
   # As per user request: For C compilation, we only use PreprocessorDefinitions and Includes.
   # We explicitly discard USAGI_FLAGS_OPTS which contains C++-specific flags
   # (like -std=c++26, -freflection, -stdlib=libc++, etc.) extracted from Clang.props.
