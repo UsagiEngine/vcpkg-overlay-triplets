@@ -1,0 +1,4 @@
+<Project>
+  <!-- For cmake files to obtain UsagiBuild_ConfigProjectPath -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)..\'))" />
+</Project>
